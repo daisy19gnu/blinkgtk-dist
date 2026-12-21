@@ -11,6 +11,6 @@ Please report problems and questions about BlinkGTK **binary packages** via **[I
 - バグ報告 / Bug report: 「バグ報告 / Bug report」テンプレートをご利用ください
 - 質問・要望 / Questions & requests: 「質問・要望 / Question or request」テンプレート
 
-報告前に [`INSTALL.md`](./INSTALL.md) のトラブルシューティングもご確認ください(依存不足・Wayland・glibc・sandbox など、よくある問題の切り分け方があります)。
+報告前に [`INSTALL-ja.md`](./INSTALL-ja.md) のトラブルシューティングもご確認ください(依存不足・Wayland・glibc・sandbox など、よくある問題の切り分け方があります)。
 
-Before filing, please also check the troubleshooting section of [`INSTALL.md`](./INSTALL.md).
+Before filing, please also check the troubleshooting section of [`INSTALL-en.md`](./INSTALL-en.md).
