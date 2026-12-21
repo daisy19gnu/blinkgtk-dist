@@ -9,7 +9,7 @@ This is the public binary distribution repository for BlinkGTK. All artifacts ar
 > **About "Source code (zip / tar.gz)" on each release**: this is an archive GitHub auto-generates for every release. It is a **snapshot of this distribution repository (README, INSTALL, etc.) — not the BlinkGTK engine source code**. The actual distributables are the packages (`.rpm` / `.tar.gz` / `.tar.bz2` / `.deb`) attached to each release.
 
 - プロジェクトサイト / Project site: <https://blinkgtk.org/>
-- 連絡先 / Contact: `daisy19@gmail.com`
+- 連絡先 / Contact: `contact@blinkgtk.org`
 
 ## バージョン表記について / About version numbers
 
