@@ -84,7 +84,7 @@ sudo apt install libgtk-4-1 libnss3 libasound2t64 libcups2t64 libdbus-1-3 \
 The layout is FHS (`usr/`, `etc/`), so extract to root:
 
 ```sh
-sudo tar -C / -xzf blinkgtk-<ver>-linux-x86_64.tar.gz
+sudo tar -C / -xzf blinkgtk-<ver>-linux-x86_64.tar.gz --no-same-owner --keep-directory-symlink
 sudo ldconfig
 ```
 

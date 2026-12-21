@@ -68,7 +68,7 @@ sudo dnf install ./blinkgtk-release-*.noarch.rpm ./blinkgtk-bin-<ver>.fc45.x86_6
 sudo apt install ./libblinkgtk-0.1-0_<ver>-1_amd64.deb
 
 # tarball (ルートに展開 / extract to root)
-sudo tar -C / -xzf blinkgtk-<ver>-linux-x86_64.tar.gz && sudo ldconfig
+sudo tar -C / -xzf blinkgtk-<ver>-linux-x86_64.tar.gz --no-same-owner --keep-directory-symlink && sudo ldconfig
 ```
 
 ## Windows (BlinkGTK for Windows)
