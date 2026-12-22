@@ -43,11 +43,11 @@ rpm --checksig blinkgtk-bin-<ver>.fc45.x86_64.rpm
 
 ## 2. DEB (Debian / Ubuntu / amd64)
 
-Dependencies are **resolved automatically by apt** (a release with glibc 2.44+ is required).
+Use the DEB files with `+deb13` in the name (from v1.2.8-build4). Dependencies are **resolved automatically by apt** (a release with glibc 2.39+ is required; checked on Debian 13 and Ubuntu 26.04 LTS). The DEB files without `+deb13` are built on Fedora and do not start on Debian or Ubuntu.
 
 ```sh
-sudo apt install ./libblinkgtk-0.1-0_<ver>-1_amd64.deb      # runtime
-sudo apt install ./libblinkgtk-0.1-dev_<ver>-1_amd64.deb    # development
+sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb      # runtime
+sudo apt install ./libblinkgtk-0.1-dev_<ver>-1+deb13_amd64.deb    # development
 ```
 
 ## 3. tarball (other Linux / glibc / x86_64)

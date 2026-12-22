@@ -43,7 +43,8 @@ release. It does not affect behaviour.
 |---|---|
 | Fedora 45 (x86_64) | `blinkgtk-bin-<ver>.fc45.x86_64.rpm`(開発するなら `-devel`、Python/GJS なら `-gir` も。v1.2.3-build1 から) |
 | Fedora 44 (x86_64) | `blinkgtk-bin-<ver>.fc44.x86_64.rpm`(同上。Fedora 44 向けの提供は v1.2.3 まで / Fedora 44 is served up to v1.2.3) |
-| Debian / Ubuntu (amd64) | `libblinkgtk-0.1-0_<ver>-1_amd64.deb`(開発するなら `-dev` も) |
+| Debian 13・Ubuntu 26.04 LTS など / Debian 13, Ubuntu 26.04 LTS and others (amd64) | `libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb`(開発するなら `-dev` も。名前に `+deb13` の付くもの、v1.2.8-build4 から / the files with `+deb13` in the name, from v1.2.8-build4)。glibc 2.39 以上 / glibc 2.39 or later |
+| Debian・Ubuntu の tarball / tarball for Debian and Ubuntu | `blinkgtk-<ver>-debian13-linux-x86_64.tar.gz`(ハッシュは `SHA256SUMS-debian13` / hashes in `SHA256SUMS-debian13`) |
 | その他の Linux / Other Linux (glibc, x86_64) | `blinkgtk-<ver>-linux-x86_64.tar.gz` または / or `.tar.bz2`(同一内容 / identical contents) |
 
 各バージョンの**内容物一覧**は [`manifests/`](./manifests/) を参照してください(実パッケージから自動生成)。
@@ -64,8 +65,8 @@ sudo dnf install blinkgtk-bin
 # RPM を個別に / individual RPM (blinkgtk-release も一緒に / together with blinkgtk-release)
 sudo dnf install ./blinkgtk-release-*.noarch.rpm ./blinkgtk-bin-<ver>.fc45.x86_64.rpm
 
-# DEB (Debian / Ubuntu)
-sudo apt install ./libblinkgtk-0.1-0_<ver>-1_amd64.deb
+# DEB (Debian / Ubuntu。名前に +deb13 の付くもの / the file with +deb13 in the name)
+sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb
 
 # tarball (ルートに展開 / extract to root)
 sudo tar -C / -xzf blinkgtk-<ver>-linux-x86_64.tar.gz --no-same-owner --keep-directory-symlink && sudo ldconfig
@@ -141,7 +142,7 @@ Report problems or ask questions via **[Issues](https://github.com/daisy19gnu/bl
 
 | バージョン / Version | 日付 / Date | Chromium | 累計DL※ / Downloads※ | 概要 / Summary |
 |---|---|---|---:|---|
-| **v1.2.8-build4**（最新 / current） | 2026-12-14 | 159.0.8154.58 | 14 | ページの一部が変わるとき、画面 (Wayland のコンポジタ) に知らせる範囲が 256 ピクセルの区画全体に広がっていたのを直しました。コンポジタが描き直す量が 1.2.7 と同じに戻ります。画面に出る内容は変わりません。アプリを作り直す必要はありません / When part of a page changes, the area reported to the Wayland compositor is no longer the whole 256-pixel tile, so the compositor redraws as much as with 1.2.7. What appears on the screen does not change. You do not need to rebuild your application |
+| **v1.2.8-build4**（最新 / current） | 2026-12-14 | 159.0.8154.58 | 14 | ページの一部が変わるとき、画面 (Wayland のコンポジタ) に知らせる範囲が 256 ピクセルの区画全体に広がっていたのを直しました。コンポジタが描き直す量が 1.2.7 と同じに戻ります。画面に出る内容は変わりません。アプリを作り直す必要はありません。2026-12-22 に Debian・Ubuntu 向けの配布物 (名前に `debian13`・`+deb13`) を足しました / When part of a page changes, the area reported to the Wayland compositor is no longer the whole 256-pixel tile, so the compositor redraws as much as with 1.2.7. What appears on the screen does not change. You do not need to rebuild your application. On 2026-12-22, files for Debian and Ubuntu (with `debian13` or `+deb13` in the name) were added |
 | v1.2.8-build3 | 2026-12-11 | 159.0.8154.58 | 29 | EGL で 2 つ以上のビューを使うとき、各ビューにそのビューの中身が出るように直しました。ビューを閉じたときや、実行中に描画経路を切り替えたときに他のビューが止まる問題も直しました。build2 で失敗にしていた EGL の複数ビューの撮影は、撮ろうとしたビューの画像で成功します。アプリを作り直す必要はありません / With two or more views on EGL, each view now shows its own contents. Other views no longer stop when a view is closed or the render path is switched at run time. Captures with two or more views on EGL, which build2 returned as failures, now succeed with the requested view. You do not need to rebuild your application |
 | v1.2.8-build2 | 2026-12-10 | 159.0.8154.58 | 25 | 撮影の要求を重ねたとき、前の要求に失敗が届くようにしました。EGL で 2 つ以上のビューを使う間は撮影を失敗で返します。EGL で 2 つ以上のビューを使うと画面に別のビューの中身が出る問題は次のビルドで直します (それまでは software でお使いください)。アプリを作り直す必要はありません / Overlapping capture requests now report failure for the earlier request. With two or more views on EGL, captures now fail. The window showing another view's contents with two or more views on EGL will be fixed in the next build (use software mode until then). You do not need to rebuild your application |
 | v1.2.8-build1 | 2026-12-09 | 159.0.8154.58 | 23 | Chromium 159 へ更新し、上流のセキュリティ修正 (Chromium 159 の 273 件と、158.0.8127.107 の 229 件) を取り込みました。アクセシビリティ・右クリックメニューの API と、読み込みの進み具合の通知を足しました。コンテンツ保護のコピー禁止と、他のアプリとのコピー・貼り付けを直しました。アプリを作り直す必要はありません / Updated to Chromium 159 with upstream security fixes (273 in Chromium 159 and 229 in 158.0.8127.107). Adds accessibility and context-menu APIs and load-progress notifications. Fixes copy blocking under content protection and copy and paste with other applications. You do not need to rebuild your application |
