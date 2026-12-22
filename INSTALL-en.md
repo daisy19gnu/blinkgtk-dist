@@ -48,6 +48,7 @@ Use the DEB files with `+deb13` in the name (from v1.2.8-build4). Dependencies a
 ```sh
 sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb      # runtime
 sudo apt install ./libblinkgtk-0.1-dev_<ver>-1+deb13_amd64.deb    # development
+sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1+deb13_amd64.deb    # for Python or GJS
 ```
 
 ## 3. tarball (other Linux / glibc / x86_64)

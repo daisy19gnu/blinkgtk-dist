@@ -43,7 +43,7 @@ release. It does not affect behaviour.
 |---|---|
 | Fedora 45 (x86_64) | `blinkgtk-bin-<ver>.fc45.x86_64.rpm`(開発するなら `-devel`、Python/GJS なら `-gir` も。v1.2.3-build1 から) |
 | Fedora 44 (x86_64) | `blinkgtk-bin-<ver>.fc44.x86_64.rpm`(同上。Fedora 44 向けの提供は v1.2.3 まで / Fedora 44 is served up to v1.2.3) |
-| Debian 13・Ubuntu 26.04 LTS など / Debian 13, Ubuntu 26.04 LTS and others (amd64) | `libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb`(開発するなら `-dev` も。名前に `+deb13` の付くもの、v1.2.8-build4 から / the files with `+deb13` in the name, from v1.2.8-build4)。glibc 2.39 以上 / glibc 2.39 or later |
+| Debian 13・Ubuntu 26.04 LTS など / Debian 13, Ubuntu 26.04 LTS and others (amd64) | `libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb`(開発するなら `-dev`、Python/GJS なら `gir1.2-blinkgtk-0.1_<ver>-1+deb13_amd64.deb` も。名前に `+deb13` の付くもの、v1.2.8-build4 から / the files with `+deb13` in the name, from v1.2.8-build4)。glibc 2.39 以上 / glibc 2.39 or later |
 | Debian・Ubuntu の tarball / tarball for Debian and Ubuntu | `blinkgtk-<ver>-debian13-linux-x86_64.tar.gz`(ハッシュは `SHA256SUMS-debian13` / hashes in `SHA256SUMS-debian13`) |
 | その他の Linux / Other Linux (glibc, x86_64) | `blinkgtk-<ver>-linux-x86_64.tar.gz` または / or `.tar.bz2`(同一内容 / identical contents) |
 

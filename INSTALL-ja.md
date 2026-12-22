@@ -48,6 +48,7 @@ rpm --checksig blinkgtk-bin-<ver>.fc45.x86_64.rpm
 ```sh
 sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb      # runtime
 sudo apt install ./libblinkgtk-0.1-dev_<ver>-1+deb13_amd64.deb    # 開発用
+sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1+deb13_amd64.deb    # Python・GJS から使うとき
 ```
 
 ## 3. tarball(その他の Linux / glibc / x86_64)
