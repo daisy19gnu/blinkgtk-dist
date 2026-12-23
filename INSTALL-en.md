@@ -13,7 +13,7 @@ Download packages from [Releases](https://github.com/daisy19gnu/blinkgtk-dist/re
 | Architecture | x86_64 (amd64) |
 | glibc | **2.44 or later** (Fedora 45 or equivalent) |
 | Display | **Wayland session required** (X11-only environments are not supported) |
-| GTK | GTK4 (4.6+, verified with 4.22) |
+| GTK | GTK4 (4.18+, verified with 4.22) |
 | GPU | Not required (software rendering by default; EGL mode is experimental) |
 
 ## 1. RPM (Fedora 45 / x86_64)
