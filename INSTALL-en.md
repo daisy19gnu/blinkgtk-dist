@@ -11,7 +11,7 @@ Download packages from [Releases](https://github.com/daisy19gnu/blinkgtk-dist/re
 | Item | Requirement |
 |---|---|
 | Architecture | x86_64 (amd64) |
-| glibc | **2.44 or later** (Fedora 45 or equivalent) |
+| glibc | **2.39 or later** (Fedora 44, Debian 13, Ubuntu 26.04 LTS or later) |
 | Display | **Wayland session required** (X11-only environments are not supported) |
 | GTK | GTK4 (4.18+, verified with 4.22) |
 | GPU | Not required (software rendering by default; EGL mode is experimental) |
@@ -43,12 +43,12 @@ rpm --checksig blinkgtk-bin-<ver>.fc45.x86_64.rpm
 
 ## 2. DEB (Debian / Ubuntu / amd64)
 
-Use the DEB files with `+deb13` in the name (from v1.2.8-build4). Dependencies are **resolved automatically by apt** (a release with glibc 2.39+ is required; checked on Debian 13 and Ubuntu 26.04 LTS). The DEB files without `+deb13` are built on Fedora and do not start on Debian or Ubuntu.
+Dependencies are **resolved automatically by apt** (a release with glibc 2.39+ is required; checked on Debian 13 and Ubuntu 26.04 LTS). If you installed a v1.2.8-build4 DEB with `+deb13` in the name, the same steps update it.
 
 ```sh
-sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb      # runtime
-sudo apt install ./libblinkgtk-0.1-dev_<ver>-1+deb13_amd64.deb    # development
-sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1+deb13_amd64.deb    # for Python or GJS
+sudo apt install ./libblinkgtk-0.1-0_<ver>-1_amd64.deb      # runtime
+sudo apt install ./libblinkgtk-0.1-dev_<ver>-1_amd64.deb    # development
+sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1_amd64.deb    # for Python or GJS
 ```
 
 ## 3. tarball (other Linux / glibc / x86_64)
@@ -67,7 +67,7 @@ sudo dnf install gtk4 nss alsa-lib cups-libs dbus-libs at-spi2-core at-spi2-atk 
   gstreamer1 gstreamer1-plugins-base openssl-libs sqlite-libs libcurl
 ```
 
-**Debian / Ubuntu (a release with glibc 2.44+)**:
+**Debian / Ubuntu (a release with glibc 2.39+)**:
 
 ```sh
 sudo apt install libgtk-4-1 libnss3 libasound2t64 libcups2t64 libdbus-1-3 \
@@ -127,7 +127,7 @@ pkg-config --modversion blinkgtk-0.1         # with devel installed
 | Symptom | Cause and fix |
 |---|---|
 | `error while loading shared libraries: ...: cannot open shared object file` | Missing dependency. Identify it with §3-3 and install the providing package |
-| `GLIBC_2.44 not found` | Your distribution's glibc is too old. Use a release meeting §0 |
+| `GLIBC_2.39 not found` | Your distribution's glibc is too old. Use a release meeting §0 |
 | Crashes at startup with sandbox errors (containers etc.) | The environment does not support the Chromium sandbox. Start with `BLINKGTK_NO_SANDBOX=1` |
 | No window / `Failed to connect to Wayland display` | Run inside a Wayland session (X11 sessions are unsupported). Check `echo $WAYLAND_DISPLAY` |
 | No audio / video playback | Missing GStreamer plugins. Add `gstreamer1-plugins-good` (Fedora) / `gstreamer1.0-plugins-good` (Debian) |

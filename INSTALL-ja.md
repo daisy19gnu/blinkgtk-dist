@@ -11,7 +11,7 @@
 | 項目 | 要件 |
 |---|---|
 | アーキテクチャ | x86_64 (amd64) |
-| glibc | **2.44 以上**(Fedora 45 相当以降) |
+| glibc | **2.39 以上**(Fedora 44・Debian 13・Ubuntu 26.04 LTS 以降) |
 | ディスプレイ | **Wayland セッション必須**(X11 のみの環境では動作しません) |
 | GTK | GTK4(4.18 以上、4.22 で検証) |
 | GPU | 不要(既定は software レンダリング。EGL モードは実験的) |
@@ -43,12 +43,12 @@ rpm --checksig blinkgtk-bin-<ver>.fc45.x86_64.rpm
 
 ## 2. DEB(Debian / Ubuntu / amd64)
 
-名前に `+deb13` の付く DEB を使います (v1.2.8-build4 から)。依存パッケージは **apt が自動解決**します(glibc 2.39 以上のリリースが必要です。Debian 13・Ubuntu 26.04 LTS で確かめています)。`+deb13` の付かない DEB は Fedora の上で作ったもので、Debian・Ubuntu では起動しません。
+依存パッケージは **apt が自動解決**します(glibc 2.39 以上のリリースが必要です。Debian 13・Ubuntu 26.04 LTS で確かめています)。v1.2.8-build4 で名前に `+deb13` の付く DEB を入れた方も、同じ手順で更新できます。
 
 ```sh
-sudo apt install ./libblinkgtk-0.1-0_<ver>-1+deb13_amd64.deb      # runtime
-sudo apt install ./libblinkgtk-0.1-dev_<ver>-1+deb13_amd64.deb    # 開発用
-sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1+deb13_amd64.deb    # Python・GJS から使うとき
+sudo apt install ./libblinkgtk-0.1-0_<ver>-1_amd64.deb      # runtime
+sudo apt install ./libblinkgtk-0.1-dev_<ver>-1_amd64.deb    # 開発用
+sudo apt install ./gir1.2-blinkgtk-0.1_<ver>-1_amd64.deb    # Python・GJS から使うとき
 ```
 
 ## 3. tarball(その他の Linux / glibc / x86_64)
@@ -67,7 +67,7 @@ sudo dnf install gtk4 nss alsa-lib cups-libs dbus-libs at-spi2-core at-spi2-atk 
   gstreamer1 gstreamer1-plugins-base openssl-libs sqlite-libs libcurl
 ```
 
-**Debian / Ubuntu(glibc 2.44 以上のリリース)**:
+**Debian / Ubuntu(glibc 2.39 以上のリリース)**:
 
 ```sh
 sudo apt install libgtk-4-1 libnss3 libasound2t64 libcups2t64 libdbus-1-3 \
@@ -127,7 +127,7 @@ pkg-config --modversion blinkgtk-0.1         # devel 導入時
 | 症状 | 原因と対処 |
 |---|---|
 | `error while loading shared libraries: ...: cannot open shared object file` | 依存不足。§3-3 の確認コマンドで特定し、該当パッケージを導入 |
-| `GLIBC_2.44 not found` | glibc が古いディストリビューションです。§0 の要件を満たすリリースをご利用ください |
+| `GLIBC_2.39 not found` | glibc が古いディストリビューションです。§0 の要件を満たすリリースをご利用ください |
 | 起動直後に sandbox 関連のエラーで落ちる(コンテナ等) | 環境が Chromium sandbox に対応していません。`BLINKGTK_NO_SANDBOX=1` を設定して起動 |
 | ウィンドウが出ない / `Failed to connect to Wayland display` | Wayland セッションで実行してください(X11 セッションは非対応)。`echo $WAYLAND_DISPLAY` で確認 |
 | 音が出ない / 動画が再生されない | GStreamer プラグイン不足。`gstreamer1-plugins-good`(Fedora)/ `gstreamer1.0-plugins-good`(Debian)を追加 |
